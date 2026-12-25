@@ -1,9 +1,9 @@
 import { Component, computed, signal } from '@angular/core';
 import { Equipment } from '../models/equipment';
 import { EquipmentCard } from '../equipment-card/equipment-card';
-
+import { DatePipe } from '@angular/common';
 @Component({
-imports: [EquipmentCard],
+imports: [EquipmentCard, DatePipe],
 selector: 'app-equipment-list',
 styleUrl: './equipment-list.css',
 templateUrl: './equipment-list.html',
@@ -28,6 +28,7 @@ keyword = '';
 
 cart = signal<Equipment[]>([]);
 cartCount = computed(() => this.cart().length);
+today = new Date();
 
 get filtered(): Equipment[] {
 const text = this.keyword.trim().toLowerCase();

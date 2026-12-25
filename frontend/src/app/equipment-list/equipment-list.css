@@ -57,4 +57,9 @@ grid-template-columns: 1fr;
 .layout .card-grid {
 grid-template-columns: 1fr;
 }
+
+}
+.cart .date {
+margin: -8px 0 8px;
+color: #666;
 }
